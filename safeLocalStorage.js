@@ -1,7 +1,7 @@
 /**
  * Safe Local Storage
  *
- * Handles safely fetching values from localeStorage regardless if they exist
+ * Handles safely fetching values from localStorage regardless if they exist
  * or not
  *
  * @author Chris Nasr <chris@ouroboroscoding.com>
@@ -21,7 +21,16 @@
  * @returns The boolean value found in storage
  */
 export function bool(name, defaultReturn = false) {
-    const value = localStorage.getItem(name);
+    // Try to get the value
+    let value;
+    try {
+        value = localStorage.getItem(name);
+    }
+    catch (err) {
+        console.error(err);
+        return defaultReturn;
+    }
+    // Return the default or convert the value to a boolean
     return value === null ? defaultReturn : (value === '' ? false : true);
 }
 /**
@@ -37,8 +46,27 @@ export function bool(name, defaultReturn = false) {
  * @returns The object or other JS value found in storage
  */
 export function json(name, defaultReturn) {
-    const value = localStorage.getItem(name);
-    return value === null ? defaultReturn : JSON.parse(value);
+    // Try to get the value
+    let value;
+    try {
+        value = localStorage.getItem(name);
+    }
+    catch (err) {
+        console.error(err);
+        return defaultReturn;
+    }
+    // If there's no value, return the default
+    if (value === null) {
+        return defaultReturn;
+    }
+    // Try to parse the JSON
+    try {
+        return JSON.parse(value);
+    }
+    catch (err) {
+        console.error(err);
+        return defaultReturn;
+    }
 }
 /**
  * String
@@ -53,9 +81,18 @@ export function json(name, defaultReturn) {
  * @returns The string found in storage
  */
 export function string(name, defaultReturn) {
-    const value = localStorage.getItem(name);
+    // Try to get the value
+    let value;
+    try {
+        value = localStorage.getItem(name);
+    }
+    catch (err) {
+        console.error(err);
+        return defaultReturn;
+    }
+    // Return the default or the value
     return value === null ? defaultReturn : value;
 }
 // Default export
-const safeLocaleStorage = { bool, json, string };
-export default safeLocaleStorage;
+const safeLocalStorage = { bool, json, string };
+export default safeLocalStorage;

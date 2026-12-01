@@ -121,8 +121,8 @@ function set(name, value, optionsOrExpires, ...rest) {
     const lSections = [
         `${name}=${encodeURIComponent(value)}`
     ];
-    // If we have an expires
-    if (options.Expires) {
+    // If we have an expires (including 0, used by remove)
+    if (typeof options.Expires !== 'undefined') {
         // Generate the expires time
         const d = new Date();
         d.setTime(d.getTime() + (options.Expires * 1000));
