@@ -50,8 +50,8 @@ function hashChanged() {
             if (name in old && !(name in dHash)) {
                 oSubscribe[name].set(null);
             }
-            // Else, the value is new, or altered, so use the new value
-            else {
+            // Else, if the value is new or altered, use the new value
+            else if (name in dHash && old[name] !== dHash[name]) {
                 oSubscribe[name].set(dHash[name]);
             }
         }
@@ -145,6 +145,8 @@ function set(name, value) {
         // If we can use pushState
         if ('pushState' in history) {
             history.pushState('', document.title, window.location.pathname + window.location.search);
+            // pushState does not fire hashchange, so clear the cache ourselves
+            dHash = {};
             reset();
         }
         // Else, we can't remove the '#', but clear the rest regardless

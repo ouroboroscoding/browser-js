@@ -1,7 +1,7 @@
 /**
  * Safe Local Storage
  *
- * Handles safely fetching values from localeStorage regardless if they exist
+ * Handles safely fetching values from localStorage regardless if they exist
  * or not
  *
  * @author Chris Nasr <chris@ouroboroscoding.com>
@@ -47,9 +47,9 @@ export declare function json(name: string, defaultReturn: any): any;
  * @returns The string found in storage
  */
 export declare function string(name: string, defaultReturn: string): string;
-declare const safeLocaleStorage: {
+declare const safeLocalStorage: {
     bool: typeof bool;
     json: typeof json;
     string: typeof string;
 };
-export default safeLocaleStorage;
+export default safeLocalStorage;
