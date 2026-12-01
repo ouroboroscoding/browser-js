@@ -55,7 +55,7 @@ or
 import { devices } from '@ouroboros/browser';
 ```
 
-`devices.hasPointer()`
+`devices.hasPointer()`, `devices.isMobile()`
 
 ## hash
 
@@ -121,6 +121,22 @@ import { safeLocalStorage } from '@ouroboros/browser';
 
 `safeLocalStorage.bool()`, `safeLocalStorage.json()`, `safeLocalStorage.string()`
 
+## safeSessionStorage
+
+Import safeSessionStorage into your code
+
+```javascript
+import safeSessionStorage from '@ouroboros/browser/safeSessionStorage';
+```
+
+or
+
+```javascript
+import { safeSessionStorage } from '@ouroboros/browser';
+```
+
+`safeSessionStorage.bool()`, `safeSessionStorage.json()`, `safeSessionStorage.string()`
+
 ## size
 
 Import size into your code
@@ -132,7 +148,14 @@ import size from '@ouroboros/browser/size';
 or
 
 ```javascript
-import { size } from '@ouroboros/browser';
+import {
+	size,
+	compare,
+	greaterThan,
+	greaterThanOrEqual,
+	lessThan,
+	lessThanOrEqual
+} from '@ouroboros/browser';
 ```
 
-default (`Subscribe`), `size.compare()`, `size.greaterThan()`, `size.lessThan()`
+default (`Subscribe`), `size.compare()`, `size.greaterThan()`, `size.greaterThanOrEqual()`, `size.lessThan()`, `size.lessThanOrEqual()`

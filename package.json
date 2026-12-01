@@ -1,6 +1,6 @@
 {
 	"name": "@ouroboros/browser",
-	"version": "0.5.7",
+	"version": "0.5.8",
 	"description": "Package to handle common browser functionality.",
 	"main": "index.js",
 	"types": "index.d.ts",
@@ -21,6 +21,7 @@
 		"cookies",
 		"hash",
 		"local storage",
+		"session storage",
 		"network",
 		"page visibility",
 		"browser size"

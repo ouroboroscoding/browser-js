@@ -54,8 +54,10 @@ export function copy(text: string): Promise<any> {
 			// Resolve or reject
 			if(mErr) {
 				reject(mErr);
+			} else if(!bRes) {
+				reject(new Error('clipboard.copy: execCommand("copy") failed'));
 			} else {
-				resolve(bRes);
+				resolve(true);
 			}
 		});
 	}
